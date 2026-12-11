@@ -24,6 +24,10 @@ def escape_ass(text: str) -> str:
     return text.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}")
 
 
+def tr_upper(text: str) -> str:
+    return text.replace("i", "İ").replace("ı", "I").upper()
+
+
 def main():
     proj_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "projects/demo-ancient-jar").resolve()
     build_dir = proj_dir / "build"
@@ -63,7 +67,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 end_t = max(end_t, chunk[active_idx + 1]["start"])
             parts = []
             for j, w in enumerate(chunk):
-                txt = escape_ass(w["word"].upper())
+                txt = escape_ass(tr_upper(w["word"]))
                 if j == active_idx:
                     parts.append(r"{\c&H0000EAFF&\fscx112\fscy112}" + txt + r"{\c&H00FFFFFF&\fscx100\fscy100}")
                 else:

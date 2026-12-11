@@ -1,0 +1,843 @@
+{
+  "title": "10 Milyon Dolarl\u0131k Unutulan Antik K\u00fcp",
+  "duration": 38.485,
+  "youtube": {
+    "title": "50 Y\u0131l De\u011fersiz San\u0131lan K\u00fcpten 10 Milyon Dolar \u00c7\u0131kt\u0131! #shorts",
+    "description": "Elli y\u0131l boyunca m\u00fcze bodrumunda unutulan s\u0131radan bir kil k\u00fcp, sakar bir stajyerin hatas\u0131yla 10 milyon dolarl\u0131k hazineye d\u00f6n\u00fc\u015ft\u00fc.\n\n#shorts #animasyon #hikaye #ilgin\u00e7bilgiler",
+    "tags": [
+      "shorts",
+      "animasyon",
+      "hikaye",
+      "stickman",
+      "ilgin\u00e7 bilgiler",
+      "hazine"
+    ]
+  },
+  "shots": [
+    {
+      "id": "shot_1_context",
+      "start": 0.0,
+      "end": 4.811,
+      "set": "museum",
+      "sfx": "pop",
+      "camera": {
+        "from": [
+          -1.5,
+          2.7,
+          11.4
+        ],
+        "to": [
+          0.2,
+          2.4,
+          9.2
+        ],
+        "lookFrom": [
+          0,
+          1.85,
+          -0.6
+        ],
+        "lookTo": [
+          0.15,
+          1.9,
+          -0.7
+        ]
+      },
+      "props": [
+        {
+          "type": "ancient_jar",
+          "position": [
+            0.85,
+            0,
+            -0.9
+          ],
+          "scale": 0.96
+        },
+        {
+          "type": "floor_glow",
+          "position": [
+            0.85,
+            0,
+            -0.9
+          ],
+          "scale": 1.0
+        }
+      ],
+      "characters": [
+        {
+          "name": "narrator",
+          "archetype": "narrator",
+          "from": [
+            -1.25,
+            0,
+            1.1
+          ],
+          "to": [
+            -0.95,
+            0,
+            0.9
+          ],
+          "pose": "pointing",
+          "expressions": [
+            "neutral",
+            "thinking",
+            "smug"
+          ],
+          "speaking": true
+        }
+      ]
+    },
+    {
+      "id": "shot_2_worthless",
+      "start": 4.811,
+      "end": 9.621,
+      "set": "museum",
+      "sfx": "pop",
+      "camera": {
+        "from": [
+          1.1,
+          2.8,
+          12.0
+        ],
+        "to": [
+          -0.8,
+          2.5,
+          10.0
+        ],
+        "lookFrom": [
+          0,
+          1.8,
+          -0.5
+        ],
+        "lookTo": [
+          0,
+          1.8,
+          -0.5
+        ]
+      },
+      "props": [
+        {
+          "type": "ancient_jar",
+          "position": [
+            0,
+            0,
+            -1.6
+          ],
+          "scale": 0.9
+        },
+        {
+          "type": "crate",
+          "position": [
+            2.2,
+            0,
+            -3.2
+          ],
+          "scale": 0.85
+        }
+      ],
+      "characters": [
+        {
+          "name": "historian",
+          "archetype": "historian",
+          "from": [
+            -1.25,
+            0,
+            0.85
+          ],
+          "to": [
+            -1.0,
+            0,
+            0.85
+          ],
+          "pose": "shrug",
+          "expressions": [
+            "smug",
+            "neutral",
+            "thinking"
+          ],
+          "speaking": true
+        },
+        {
+          "name": "guard",
+          "archetype": "guard",
+          "from": [
+            1.25,
+            0,
+            0.95
+          ],
+          "to": [
+            1.05,
+            0,
+            0.95
+          ],
+          "pose": "idle",
+          "expressions": [
+            "smug",
+            "neutral"
+          ],
+          "facing": -1
+        },
+        {
+          "name": "worker",
+          "archetype": "worker",
+          "from": [
+            -1.35,
+            0,
+            -2.8
+          ],
+          "to": [
+            -0.85,
+            0,
+            -2.5
+          ],
+          "pose": "holding",
+          "expressions": [
+            "worried",
+            "neutral"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot_3_secret",
+      "start": 9.621,
+      "end": 14.432,
+      "set": "museum",
+      "sfx": "chime",
+      "camera": {
+        "from": [
+          0.0,
+          2.6,
+          10.8
+        ],
+        "to": [
+          0.0,
+          2.2,
+          8.2
+        ],
+        "lookFrom": [
+          0,
+          1.9,
+          -0.8
+        ],
+        "lookTo": [
+          0,
+          2.0,
+          -0.9
+        ]
+      },
+      "props": [
+        {
+          "type": "ancient_jar",
+          "position": [
+            0,
+            0,
+            -0.9
+          ],
+          "scale": 1.05
+        },
+        {
+          "type": "floor_glow",
+          "position": [
+            0,
+            0,
+            -0.9
+          ],
+          "scale": 1.15
+        }
+      ],
+      "characters": [
+        {
+          "name": "narrator",
+          "archetype": "narrator",
+          "from": [
+            -1.35,
+            0,
+            0.7
+          ],
+          "to": [
+            -1.1,
+            0,
+            0.6
+          ],
+          "pose": "pointing",
+          "expressions": [
+            "smug",
+            "thinking"
+          ],
+          "speaking": true
+        },
+        {
+          "name": "detective",
+          "archetype": "detective",
+          "from": [
+            1.35,
+            0,
+            0.7
+          ],
+          "to": [
+            1.1,
+            0,
+            0.6
+          ],
+          "pose": "holding",
+          "expressions": [
+            "thinking",
+            "smug"
+          ],
+          "facing": -1
+        }
+      ]
+    },
+    {
+      "id": "shot_4_intern_trip",
+      "start": 14.432,
+      "end": 19.243,
+      "set": "street",
+      "sfx": "pop",
+      "camera": {
+        "from": [
+          -1.4,
+          2.8,
+          11.8
+        ],
+        "to": [
+          0.8,
+          2.5,
+          9.6
+        ],
+        "lookFrom": [
+          0,
+          1.7,
+          -0.3
+        ],
+        "lookTo": [
+          0,
+          1.6,
+          -0.3
+        ]
+      },
+      "props": [
+        {
+          "type": "ancient_jar",
+          "position": [
+            0.2,
+            0.1,
+            -1.4
+          ],
+          "scale": 0.9
+        }
+      ],
+      "characters": [
+        {
+          "name": "kid",
+          "archetype": "kid",
+          "from": [
+            -1.5,
+            0,
+            0.8
+          ],
+          "to": [
+            -0.6,
+            0,
+            0.8
+          ],
+          "pose": "running",
+          "expressions": [
+            "worried",
+            "shock"
+          ],
+          "speaking": true
+        },
+        {
+          "name": "guard",
+          "archetype": "guard",
+          "from": [
+            1.35,
+            0,
+            0.9
+          ],
+          "to": [
+            1.1,
+            0,
+            0.9
+          ],
+          "pose": "pointing",
+          "expressions": [
+            "shock",
+            "angry"
+          ],
+          "facing": -1
+        },
+        {
+          "name": "historian",
+          "archetype": "historian",
+          "from": [
+            -0.3,
+            0,
+            -2.8
+          ],
+          "to": [
+            0.2,
+            0,
+            -2.4
+          ],
+          "pose": "shrug",
+          "expressions": [
+            "worried",
+            "shock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot_5_shatter",
+      "start": 19.243,
+      "end": 24.053,
+      "set": "street",
+      "sfx": "thud",
+      "camera": {
+        "from": [
+          0.0,
+          3.0,
+          11.4
+        ],
+        "to": [
+          0.0,
+          2.3,
+          8.6
+        ],
+        "lookFrom": [
+          0,
+          1.5,
+          -0.5
+        ],
+        "lookTo": [
+          0,
+          1.4,
+          -0.5
+        ],
+        "roll": 0.065
+      },
+      "props": [
+        {
+          "type": "broken_jar",
+          "position": [
+            0,
+            0,
+            -0.6
+          ],
+          "scale": 1.15
+        }
+      ],
+      "characters": [
+        {
+          "name": "kid",
+          "archetype": "kid",
+          "from": [
+            -1.35,
+            0,
+            0.75
+          ],
+          "to": [
+            -1.05,
+            0,
+            0.75
+          ],
+          "pose": "facepalm",
+          "expressions": [
+            "shock",
+            "worried"
+          ],
+          "speaking": true
+        },
+        {
+          "name": "historian",
+          "archetype": "historian",
+          "from": [
+            1.3,
+            0,
+            0.85
+          ],
+          "to": [
+            1.05,
+            0,
+            0.85
+          ],
+          "pose": "facepalm",
+          "expressions": [
+            "shock",
+            "angry"
+          ],
+          "facing": -1
+        },
+        {
+          "name": "guard",
+          "archetype": "guard",
+          "from": [
+            0.1,
+            0,
+            -2.8
+          ],
+          "to": [
+            -0.15,
+            0,
+            -2.3
+          ],
+          "pose": "pointing",
+          "expressions": [
+            "shock",
+            "angry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot_6_gold_reveal",
+      "start": 24.053,
+      "end": 28.864,
+      "set": "vault",
+      "sfx": "chime",
+      "camera": {
+        "from": [
+          -1.2,
+          2.7,
+          11.4
+        ],
+        "to": [
+          0.6,
+          2.3,
+          9.0
+        ],
+        "lookFrom": [
+          0,
+          1.8,
+          -0.5
+        ],
+        "lookTo": [
+          0,
+          1.75,
+          -0.5
+        ]
+      },
+      "props": [
+        {
+          "type": "gold_coins",
+          "position": [
+            0,
+            0.2,
+            -0.7
+          ],
+          "scale": 1.15
+        },
+        {
+          "type": "floor_glow",
+          "position": [
+            0,
+            0,
+            -0.7
+          ],
+          "scale": 1.25
+        }
+      ],
+      "characters": [
+        {
+          "name": "detective",
+          "archetype": "detective",
+          "from": [
+            -1.25,
+            0,
+            0.9
+          ],
+          "to": [
+            -1.0,
+            0,
+            0.9
+          ],
+          "pose": "pointing",
+          "expressions": [
+            "shock",
+            "grin"
+          ],
+          "speaking": true
+        },
+        {
+          "name": "tycoon",
+          "archetype": "tycoon",
+          "from": [
+            1.25,
+            0,
+            0.9
+          ],
+          "to": [
+            1.0,
+            0,
+            0.9
+          ],
+          "pose": "celebrate",
+          "expressions": [
+            "shock",
+            "grin"
+          ],
+          "facing": -1
+        }
+      ]
+    },
+    {
+      "id": "shot_7_ten_million",
+      "start": 28.864,
+      "end": 33.675,
+      "set": "vault",
+      "sfx": "chime",
+      "camera": {
+        "from": [
+          1.1,
+          2.8,
+          11.6
+        ],
+        "to": [
+          -0.9,
+          2.4,
+          9.2
+        ],
+        "lookFrom": [
+          0,
+          1.8,
+          -0.4
+        ],
+        "lookTo": [
+          0,
+          1.75,
+          -0.4
+        ]
+      },
+      "props": [
+        {
+          "type": "gold_coins",
+          "position": [
+            0,
+            0.15,
+            -0.7
+          ],
+          "scale": 1.05
+        },
+        {
+          "type": "money_stack",
+          "position": [
+            -1.5,
+            0,
+            -2.2
+          ],
+          "scale": 1.0
+        },
+        {
+          "type": "money_stack",
+          "position": [
+            1.5,
+            0,
+            -2.2
+          ],
+          "scale": 1.0
+        },
+        {
+          "type": "floor_glow",
+          "position": [
+            0,
+            0,
+            -0.7
+          ],
+          "scale": 1.3
+        }
+      ],
+      "characters": [
+        {
+          "name": "tycoon",
+          "archetype": "tycoon",
+          "from": [
+            1.25,
+            0,
+            0.95
+          ],
+          "to": [
+            1.05,
+            0,
+            0.95
+          ],
+          "pose": "celebrate",
+          "expressions": [
+            "laugh",
+            "grin"
+          ],
+          "facing": -1,
+          "speaking": true
+        },
+        {
+          "name": "historian",
+          "archetype": "historian",
+          "from": [
+            -1.25,
+            0,
+            0.95
+          ],
+          "to": [
+            -1.05,
+            0,
+            0.95
+          ],
+          "pose": "facepalm",
+          "expressions": [
+            "shock",
+            "worried"
+          ]
+        },
+        {
+          "name": "guard",
+          "archetype": "guard",
+          "from": [
+            0.0,
+            0,
+            -2.9
+          ],
+          "to": [
+            0.0,
+            0,
+            -2.5
+          ],
+          "pose": "shrug",
+          "expressions": [
+            "shock",
+            "smug"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot_8_payoff",
+      "start": 33.675,
+      "end": 38.485,
+      "set": "vault",
+      "sfx": "chime",
+      "camera": {
+        "from": [
+          -0.8,
+          2.7,
+          11.2
+        ],
+        "to": [
+          0.6,
+          2.3,
+          8.8
+        ],
+        "lookFrom": [
+          0,
+          1.8,
+          -0.4
+        ],
+        "lookTo": [
+          0,
+          1.8,
+          -0.4
+        ]
+      },
+      "props": [
+        {
+          "type": "gold_coins",
+          "position": [
+            0,
+            0.2,
+            -0.7
+          ],
+          "scale": 1.1
+        },
+        {
+          "type": "money_stack",
+          "position": [
+            -1.5,
+            0,
+            -2.3
+          ],
+          "scale": 0.95
+        },
+        {
+          "type": "money_stack",
+          "position": [
+            1.5,
+            0,
+            -2.3
+          ],
+          "scale": 0.95
+        },
+        {
+          "type": "floor_glow",
+          "position": [
+            0,
+            0,
+            -0.7
+          ],
+          "scale": 1.25
+        }
+      ],
+      "characters": [
+        {
+          "name": "narrator",
+          "archetype": "narrator",
+          "from": [
+            -1.25,
+            0,
+            1.0
+          ],
+          "to": [
+            -1.0,
+            0,
+            1.0
+          ],
+          "pose": "celebrate",
+          "expressions": [
+            "grin",
+            "laugh",
+            "smug"
+          ],
+          "speaking": true
+        },
+        {
+          "name": "tycoon",
+          "archetype": "tycoon",
+          "from": [
+            1.25,
+            0,
+            1.0
+          ],
+          "to": [
+            1.0,
+            0,
+            1.0
+          ],
+          "pose": "celebrate",
+          "expressions": [
+            "grin",
+            "laugh"
+          ],
+          "facing": -1
+        },
+        {
+          "name": "detective",
+          "archetype": "detective",
+          "from": [
+            0.0,
+            0,
+            -2.8
+          ],
+          "to": [
+            0.0,
+            0,
+            -2.4
+          ],
+          "pose": "pointing",
+          "expressions": [
+            "smug",
+            "grin"
+          ]
+        }
+      ]
+    }
+  ]
+}

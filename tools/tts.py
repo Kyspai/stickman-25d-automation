@@ -28,7 +28,7 @@ def run_gemini_tts(text: str, out_wav: Path):
     voice = os.getenv("GEMINI_TTS_VOICE", "Sadaltager").strip()
     style_prompt = os.getenv(
         "GEMINI_TTS_STYLE",
-        "Speak with energetic, crisp, fast-paced viral YouTube Shorts storytelling energy:",
+        "Doğal, akıcı, enerjik ve merak uyandıran bir Türkçe YouTube Shorts hikaye anlatıcısı gibi, gerçek insan tonlamasıyla oku:",
     ).strip()
 
     print(f"[tts] Using Google Gemini TTS model={model}, voice={voice}, chars={len(text)}")
@@ -56,8 +56,8 @@ def run_gemini_tts(text: str, out_wav: Path):
 def run_gtts(text: str, out_mp3: Path):
     from gtts import gTTS
 
-    lang = os.getenv("GTTS_LANG", "en").strip()
-    tld = os.getenv("GTTS_TLD", "com").strip()
+    lang = os.getenv("GTTS_LANG", "tr").strip()
+    tld = os.getenv("GTTS_TLD", "com.tr").strip()
     print(f"[tts] Using Google TTS (gTTS, free) lang={lang}, tld={tld}, chars={len(text)}")
     tts = gTTS(text=text, lang=lang, tld=tld, slow=False)
     tts.save(str(out_mp3))

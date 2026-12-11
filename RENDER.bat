@@ -34,8 +34,12 @@ echo [6/7] Rendering 2.5D Frames (Three.js + Playwright)...
 node engine/render/render-frames.mjs %PROJ_DIR%
 if errorlevel 1 goto :err
 
-echo [7/7] Running Motion QA & Final FFmpeg Assembly...
+echo [7/8] Mixing SFX & Running Motion QA...
+python tools/sfx_mixer.py %PROJ_DIR%
 python tools/qa_motion.py %PROJ_DIR%
+if errorlevel 1 goto :err
+
+echo [8/8] Final FFmpeg Assembly...
 python tools/assemble.py %PROJ_DIR%
 if errorlevel 1 goto :err
 

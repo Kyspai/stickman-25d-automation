@@ -13,17 +13,33 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setSize(width, height, false);
 renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 120);
 
-// Toon lighting (affects 3D world only; 2D character billboards use MeshBasicMaterial so faces stay pure #FFFFFF)
-const ambient = new THREE.AmbientLight(0xffffff, 0.85);
-scene.add(ambient);
-const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
-dirLight.position.set(6, 12, 8);
+// Rich 3-point toon lighting (affects 3D sets & props; 2D character faces stay pure #FFFFFF)
+const hemiLight = new THREE.HemisphereLight(0xfff7ed, 0x334155, 0.85);
+scene.add(hemiLight);
+
+const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
+dirLight.position.set(7, 14, 9);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(1024, 1024);
+dirLight.shadow.camera.near = 1;
+dirLight.shadow.camera.far = 40;
+dirLight.shadow.camera.left = -12;
+dirLight.shadow.camera.right = 12;
+dirLight.shadow.camera.top = 12;
+dirLight.shadow.camera.bottom = -12;
+dirLight.shadow.bias = -0.0005;
 scene.add(dirLight);
+
+const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+rimLight.position.set(-8, 6, -10);
+scene.add(rimLight);
 
 let storyboard = null;
 let words = [];
@@ -34,21 +50,24 @@ let activeSetTheme = null;
 
 function createCharacterBillboard(charId) {
   const spec = getCharacterSpec(charId);
-  const charRenderer = new StickmanCanvasRenderer(512, 768);
+  const charRenderer = new StickmanCanvasRenderer(768, 1024);
   const texture = new THREE.CanvasTexture(charRenderer.canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
 
-  // MeshBasicMaterial guarantees pure #FFFFFF faces unaffected by 3D scene lights (Rule #7)
+  // MeshBasicMaterial keeps faces crisp pure #FFFFFF unaffected by 3D scene lighting (Rule #7)
   const mat = new THREE.MeshBasicMaterial({
     map: texture,
     transparent: true,
-    alphaTest: 0.05,
+    alphaTest: 0.04,
     side: THREE.DoubleSide,
   });
-  const planeHeight = 3.2 * spec.scale;
-  const planeWidth = planeHeight * (512 / 768);
+  const planeHeight = 3.35 * spec.scale;
+  const planeWidth = planeHeight * (768 / 1024);
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(planeWidth, planeHeight), mat);
   mesh.position.y = planeHeight / 2;
+  mesh.renderOrder = 5;
   scene.add(mesh);
 
   return { mesh, charRenderer, texture, spec, planeHeight };
@@ -97,8 +116,7 @@ function getMouthOpenAtTime(timeSec) {
 
 function pickExpression(charCfg, timeSec) {
   if (Array.isArray(charCfg.expressions) && charCfg.expressions.length > 0) {
-    // Change expression every ~0.6s (Rule #9: 0.3–0.8s)
-    const idx = Math.floor(timeSec / 0.6) % charCfg.expressions.length;
+    const idx = Math.floor(timeSec / 0.55) % charCfg.expressions.length;
     return charCfg.expressions[idx];
   }
   return charCfg.expression || 'neutral';
@@ -118,20 +136,17 @@ function renderAtTime(timeSec) {
   const localProgress = (timeSec - shot.start) / shotDur;
   updateCameraForShot(camera, shot, localProgress, timeSec);
 
-  // Update 3D animated background & props
   if (envState?.animatedItems) {
     updateAnimatedItems(envState.animatedItems, timeSec);
   }
   updateAnimatedItems(propItems, timeSec);
 
-  // Hide all character nodes initially
   for (const node of characterNodes.values()) {
     node.mesh.visible = false;
   }
 
   const speakingMouth = getMouthOpenAtTime(timeSec);
 
-  // Position & draw active characters for this shot
   for (const charCfg of shot.characters || []) {
     const key = charCfg.name || charCfg.archetype;
     if (!characterNodes.has(key)) {
@@ -147,12 +162,10 @@ function renderAtTime(timeSec) {
     const z = fromPos[2] + (toPos[2] - fromPos[2]) * localProgress;
 
     node.mesh.position.set(x, node.planeHeight / 2 + y, z);
-    // Billboard towards camera on Y axis so 2D cutout stays flat and crisp
     node.mesh.lookAt(camera.position.x, node.mesh.position.y, camera.position.z);
 
-    // Eye dart every ~0.55s
-    const lookX = Math.sin(timeSec * 2.7 + x) * 0.65;
-    const lookY = Math.cos(timeSec * 1.9 + z) * 0.25;
+    const lookX = Math.sin(timeSec * 2.8 + x) * 0.6;
+    const lookY = Math.cos(timeSec * 2.0 + z) * 0.25;
 
     node.charRenderer.draw({
       archetype: charCfg.archetype || 'narrator',
@@ -163,6 +176,7 @@ function renderAtTime(timeSec) {
       lookY,
       phase: timeSec + (charCfg.phaseOffset || 0),
       facing: charCfg.facing ?? 1,
+      badge: charCfg.badge || null,
     });
     node.texture.needsUpdate = true;
   }
@@ -190,7 +204,6 @@ async function init() {
     return true;
   };
 
-  // Interactive preview mode if ?preview=1
   if (params.get('preview') === '1') {
     const startTs = performance.now();
     const loop = (now) => {

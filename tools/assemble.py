@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Final FFmpeg Video Assembler
-Combines rendered PNG sequence + burned viral .ass captions + tightened voiceover into output/final.mp4.
+Combines rendered PNG sequence + subtle studio color grade & vignette + burned viral .ass captions + SFX-mixed audio -> output/final.mp4.
 Usage: python tools/assemble.py projects/demo-ancient-jar [--fps 30]
 """
 import os
@@ -17,16 +17,20 @@ def main():
         fps = sys.argv[sys.argv.index("--fps") + 1]
 
     frames_pattern = proj_dir / "frames" / "frame_%06d.png"
-    voice_wav = proj_dir / "build" / "voice.wav"
+    audio_wav = proj_dir / "build" / "audio_mix.wav"
+    if not audio_wav.exists():
+        audio_wav = proj_dir / "build" / "voice.wav"
     captions_ass = proj_dir / "build" / "captions.ass"
     out_dir = proj_dir / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_mp4 = out_dir / "final.mp4"
 
-    # Escape Windows path for FFmpeg libass filter
     ass_escaped = str(captions_ass).replace("\\", "/").replace(":", "\\:")
 
-    vf_filters = []
+    vf_filters = [
+        "eq=contrast=1.05:saturation=1.10",
+        "vignette=PI/6.5",
+    ]
     if captions_ass.exists():
         vf_filters.append(f"ass='{ass_escaped}'")
     vf_filters.append("format=yuv420p")
@@ -40,8 +44,8 @@ def main():
         "-i",
         str(frames_pattern),
     ]
-    if voice_wav.exists():
-        cmd += ["-i", str(voice_wav)]
+    if audio_wav.exists():
+        cmd += ["-i", str(audio_wav)]
 
     cmd += [
         "-vf",
@@ -55,11 +59,11 @@ def main():
         "-pix_fmt",
         "yuv420p",
     ]
-    if voice_wav.exists():
+    if audio_wav.exists():
         cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
     cmd += ["-movflags", "+faststart", str(out_mp4)]
 
-    print(f"[assemble] Encoding {out_mp4} ...")
+    print(f"[assemble] Encoding {out_mp4} (audio={audio_wav.name})...")
     subprocess.run(cmd, check=True)
     print(f"[assemble] Done -> {out_mp4}")
 

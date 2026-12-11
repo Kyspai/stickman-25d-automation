@@ -8,9 +8,9 @@ on:
         required: true
         default: "demo-ancient-jar"
       tts_provider:
-        description: "TTS provider (edge | elevenlabs | gemini)"
+        description: "TTS provider (gemini | gtts | edge | elevenlabs)"
         required: true
-        default: "edge"
+        default: "gemini"
       fps:
         description: "Output framerate"
         required: false
@@ -69,6 +69,7 @@ jobs:
           python tools/captions.py "$PROJ"
           node engine/render/contact-sheet.mjs "$PROJ"
           node engine/render/render-frames.mjs "$PROJ" --fps "${{ github.event.inputs.fps }}"
+          python tools/sfx_mixer.py "$PROJ"
           python tools/qa_motion.py "$PROJ"
           python tools/assemble.py "$PROJ" --fps "${{ github.event.inputs.fps }}"
 

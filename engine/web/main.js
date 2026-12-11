@@ -50,7 +50,7 @@ let activeSetTheme = null;
 
 function createCharacterBillboard(charId) {
   const spec = getCharacterSpec(charId);
-  const charRenderer = new StickmanCanvasRenderer(768, 1024);
+  const charRenderer = new StickmanCanvasRenderer(512, 682);
   const texture = new THREE.CanvasTexture(charRenderer.canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.minFilter = THREE.LinearFilter;
@@ -64,7 +64,7 @@ function createCharacterBillboard(charId) {
     side: THREE.DoubleSide,
   });
   const planeHeight = 3.35 * spec.scale;
-  const planeWidth = planeHeight * (768 / 1024);
+  const planeWidth = planeHeight * (512 / 682);
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(planeWidth, planeHeight), mat);
   mesh.position.y = planeHeight / 2;
   mesh.renderOrder = 5;
@@ -105,18 +105,36 @@ function loadShotObjects(shot, shotIdx) {
 }
 
 function getMouthOpenAtTime(timeSec) {
+  // Smooth single-arc syllable envelope (zero chattering/flickering)
   for (const w of words) {
     if (timeSec >= w.start && timeSec <= w.end) {
-      const local = (timeSec - w.start) / Math.max(0.05, w.end - w.start);
-      return 0.35 + Math.abs(Math.sin(local * Math.PI * 3)) * 0.65;
+      const dur = Math.max(0.08, w.end - w.start);
+      const local = (timeSec - w.start) / dur;
+      const cycles = dur > 0.32 ? 2 : 1;
+      const env = Math.sin(local * Math.PI);
+      const wave = 0.5 - 0.5 * Math.cos(local * Math.PI * 2 * cycles);
+      return env * (0.28 + wave * 0.65);
     }
   }
   return 0;
 }
 
+function smoothStep(t) {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
+}
+
+function springPop(elapsedSec, dur = 0.22) {
+  if (elapsedSec >= dur) return 1.0;
+  const t = Math.max(0, elapsedSec / dur);
+  // Subtle cartoon overshoot pop-in
+  return 0.88 + 0.12 * (1 + Math.sin(t * Math.PI * 0.85) * 0.35 * (1 - t)) * smoothStep(t);
+}
+
 function pickExpression(charCfg, timeSec) {
   if (Array.isArray(charCfg.expressions) && charCfg.expressions.length > 0) {
-    const idx = Math.floor(timeSec / 0.55) % charCfg.expressions.length;
+    // Natural ~0.75s expression holds (no rapid strobing)
+    const idx = Math.floor(timeSec / 0.75) % charCfg.expressions.length;
     return charCfg.expressions[idx];
   }
   return charCfg.expression || 'neutral';
@@ -155,17 +173,25 @@ function renderAtTime(timeSec) {
     const node = characterNodes.get(key);
     node.mesh.visible = true;
 
+    const easeP = 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, localProgress)));
     const fromPos = charCfg.from || charCfg.position || [0, 0, 0];
     const toPos = charCfg.to || fromPos;
-    const x = fromPos[0] + (toPos[0] - fromPos[0]) * localProgress;
-    const y = fromPos[1] + (toPos[1] - fromPos[1]) * localProgress;
-    const z = fromPos[2] + (toPos[2] - fromPos[2]) * localProgress;
+    const x = fromPos[0] + (toPos[0] - fromPos[0]) * easeP;
+    const y = fromPos[1] + (toPos[1] - fromPos[1]) * easeP;
+    const z = fromPos[2] + (toPos[2] - fromPos[2]) * easeP;
 
     node.mesh.position.set(x, node.planeHeight / 2 + y, z);
     node.mesh.lookAt(camera.position.x, node.mesh.position.y, camera.position.z);
 
-    const lookX = Math.sin(timeSec * 2.8 + x) * 0.6;
-    const lookY = Math.cos(timeSec * 2.0 + z) * 0.25;
+    // Natural eye saccade: hold gaze, then smooth glide
+    const saccadePeriod = 1.4;
+    const sIdx = Math.floor(timeSec / saccadePeriod);
+    const sFrac = (timeSec % saccadePeriod) / saccadePeriod;
+    const sBlend = smoothStep(Math.min(1, sFrac * 5.0));
+    const prevLook = Math.sin(sIdx * 2.1 + x) * 0.55;
+    const nextLook = Math.sin((sIdx + 1) * 2.1 + x) * 0.55;
+    const lookX = prevLook + (nextLook - prevLook) * sBlend;
+    const lookY = Math.cos(sIdx * 1.5 + z) * 0.18;
 
     node.charRenderer.draw({
       archetype: charCfg.archetype || 'narrator',
@@ -177,6 +203,7 @@ function renderAtTime(timeSec) {
       phase: timeSec + (charCfg.phaseOffset || 0),
       facing: charCfg.facing ?? 1,
       badge: charCfg.badge || null,
+      entryScale: springPop(timeSec - shot.start),
     });
     node.texture.needsUpdate = true;
   }

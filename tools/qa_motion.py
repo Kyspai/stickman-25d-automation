@@ -36,7 +36,7 @@ def main():
     crowd_pct = round((crowd_dur / total_dur) * 100, 1)
 
     # Pixel-level frame motion check
-    frame_files = sorted(frames_dir.glob("frame_*.png"))
+    frame_files = sorted(frames_dir.glob("frame_*.jpg")) or sorted(frames_dir.glob("frame_*.png"))
     moving_pairs = 0
     total_pairs = max(0, len(frame_files) - 1)
     prev_arr = None

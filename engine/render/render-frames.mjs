@@ -25,7 +25,7 @@ const fps = getArg('--fps', Number(process.env.VIDEO_FPS || 30));
 const framesDir = path.join(rootDir, projectRel, 'frames');
 fs.mkdirSync(framesDir, { recursive: true });
 for (const f of fs.readdirSync(framesDir)) {
-  if (f.endsWith('.png')) fs.unlinkSync(path.join(framesDir, f));
+  if (f.endsWith('.png') || f.endsWith('.jpg')) fs.unlinkSync(path.join(framesDir, f));
 }
 
 const { server, url } = await startStaticServer(rootDir);
@@ -53,8 +53,8 @@ try {
   for (let i = 0; i < totalFrames; i++) {
     const t = i / fps;
     await page.evaluate((timeSec) => window.__RENDER_FRAME__(timeSec), t);
-    const outPath = path.join(framesDir, `frame_${String(i + 1).padStart(6, '0')}.png`);
-    await page.screenshot({ path: outPath, type: 'png' });
+    const outPath = path.join(framesDir, `frame_${String(i + 1).padStart(6, '0')}.jpg`);
+    await page.screenshot({ path: outPath, type: 'jpeg', quality: 94 });
 
     if ((i + 1) % 30 === 0 || i + 1 === totalFrames) {
       const pct = (((i + 1) / totalFrames) * 100).toFixed(1);

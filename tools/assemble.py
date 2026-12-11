@@ -16,7 +16,11 @@ def main():
     if "--fps" in sys.argv:
         fps = sys.argv[sys.argv.index("--fps") + 1]
 
-    frames_pattern = proj_dir / "frames" / "frame_%06d.png"
+    frames_dir = proj_dir / "frames"
+    if any(frames_dir.glob("frame_*.jpg")):
+        frames_pattern = frames_dir / "frame_%06d.jpg"
+    else:
+        frames_pattern = frames_dir / "frame_%06d.png"
     audio_wav = proj_dir / "build" / "audio_mix.wav"
     if not audio_wav.exists():
         audio_wav = proj_dir / "build" / "voice.wav"

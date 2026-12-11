@@ -9,11 +9,12 @@
 import { getCharacterSpec } from './roster.js';
 
 export class StickmanCanvasRenderer {
-  constructor(width = 768, height = 1024) {
+  constructor(width = 512, height = 682) {
     this.canvas = document.createElement('canvas');
     this.canvas.width = width;
     this.canvas.height = height;
     this.ctx = this.canvas.getContext('2d');
+    this._scale = width / 768;
   }
 
   draw({
@@ -26,29 +27,33 @@ export class StickmanCanvasRenderer {
     phase = 0,
     facing = 1,
     badge = null,
+    entryScale = 1,
   } = {}) {
     const spec = getCharacterSpec(archetype);
     const ctx = this.ctx;
-    const W = this.canvas.width;
-    const H = this.canvas.height;
+    const W = 768;
+    const H = 1024;
 
-    ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.save();
+    ctx.scale(this._scale, this._scale);
 
-    // Dynamic posture lean & squash-and-stretch
-    const bounceRate = pose === 'running' ? 14 : pose === 'celebrate' ? 9 : 4.2;
-    const bounceAmp = pose === 'running' ? 14 : pose === 'celebrate' ? 18 : 7;
-    const bounceY = -Math.abs(Math.sin(phase * bounceRate)) * bounceAmp;
-    const squash = 1 + Math.sin(phase * bounceRate * 2) * 0.018;
+    // Smooth harmonic bounce (no sharp Math.abs cusp!)
+    const bounceRate = pose === 'running' ? 8.5 : pose === 'celebrate' ? 6.5 : 3.2;
+    const bounceAmp = pose === 'running' ? 12 : pose === 'celebrate' ? 14 : 5;
+    const wave01 = (1 - Math.cos(phase * bounceRate)) * 0.5;
+    const bounceY = -wave01 * bounceAmp;
+    const squash = 1 + (wave01 - 0.5) * 0.028;
 
-    let bodyLean = Math.sin(phase * 2.4) * 0.025;
-    if (pose === 'pointing') bodyLean = 0.07;
-    else if (pose === 'running') bodyLean = 0.14;
-    else if (expression === 'shock') bodyLean = -0.08;
+    let bodyLean = Math.sin(phase * 2.0) * 0.022;
+    if (pose === 'pointing') bodyLean = 0.065;
+    else if (pose === 'running') bodyLean = 0.12;
+    else if (expression === 'shock') bodyLean = -0.07;
     else if (pose === 'shrug') bodyLean = -0.02;
 
     ctx.translate(W / 2, H * 0.90 + bounceY);
-    ctx.scale(facing * (2 - squash), squash);
+    ctx.scale(facing * (2 - squash) * entryScale, squash * entryScale);
 
     const ink = '#141418';
     ctx.lineCap = 'round';
@@ -115,9 +120,9 @@ export class StickmanCanvasRenderer {
 
   _drawLegs(ctx, pose, phase, ink) {
     const isRun = pose === 'running';
-    const swing = isRun ? Math.sin(phase * 14) * 62 : Math.sin(phase * 2.5) * 5;
-    const liftL = isRun ? Math.max(0, -Math.cos(phase * 14)) * 34 : 0;
-    const liftR = isRun ? Math.max(0, Math.cos(phase * 14)) * 34 : 0;
+    const swing = isRun ? Math.sin(phase * 8.5) * 54 : Math.sin(phase * 2.2) * 4;
+    const liftL = isRun ? ((1 - Math.cos(phase * 8.5)) * 0.5) * 28 : 0;
+    const liftR = isRun ? ((1 + Math.cos(phase * 8.5)) * 0.5) * 28 : 0;
 
     // Legs with knee bend
     ctx.strokeStyle = ink;
@@ -362,9 +367,9 @@ export class StickmanCanvasRenderer {
         handStyle = 'open';
       }
     } else if (pose === 'running') {
-      const s = Math.sin(phase * 14) * 75 * (isLeft ? -1 : 1);
+      const s = Math.sin(phase * 8.5) * 62 * (isLeft ? -1 : 1);
       elbow = [isLeft ? -115 + s * 0.5 : 115 + s * 0.5, -140];
-      hand = [isLeft ? -125 + s : 125 + s, -175 + Math.abs(s) * 0.3];
+      hand = [isLeft ? -125 + s : 125 + s, -175 + ((1 - Math.cos(phase * 8.5)) * 0.5) * 18];
       handStyle = 'fist';
     }
 

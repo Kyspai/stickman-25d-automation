@@ -32,7 +32,7 @@ def run_gemini_tts(text: str, out_wav: Path):
     ).strip()
 
     print(f"[tts] Using Google Gemini TTS model={model}, voice={voice}, chars={len(text)}")
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
     resp = client.models.generate_content(
         model=model,
         contents=f"{style_prompt}\n\n{text}",

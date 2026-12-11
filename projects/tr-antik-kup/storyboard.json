@@ -1,6 +1,6 @@
 {
   "title": "10 Milyon Dolarl\u0131k Unutulan Antik K\u00fcp",
-  "duration": 38.485,
+  "duration": 29.842,
   "youtube": {
     "title": "50 Y\u0131l De\u011fersiz San\u0131lan K\u00fcpten 10 Milyon Dolar \u00c7\u0131kt\u0131! #shorts",
     "description": "Elli y\u0131l boyunca m\u00fcze bodrumunda unutulan s\u0131radan bir kil k\u00fcp, sakar bir stajyerin hatas\u0131yla 10 milyon dolarl\u0131k hazineye d\u00f6n\u00fc\u015ft\u00fc.\n\n#shorts #animasyon #hikaye #ilgin\u00e7bilgiler",
@@ -17,7 +17,7 @@
     {
       "id": "shot_1_context",
       "start": 0.0,
-      "end": 4.811,
+      "end": 3.731,
       "set": "museum",
       "sfx": "pop",
       "camera": {
@@ -88,8 +88,8 @@
     },
     {
       "id": "shot_2_worthless",
-      "start": 4.811,
-      "end": 9.621,
+      "start": 3.731,
+      "end": 7.46,
       "set": "museum",
       "sfx": "pop",
       "camera": {
@@ -199,8 +199,8 @@
     },
     {
       "id": "shot_3_secret",
-      "start": 9.621,
-      "end": 14.432,
+      "start": 7.46,
+      "end": 11.191,
       "set": "museum",
       "sfx": "chime",
       "camera": {
@@ -290,8 +290,8 @@
     },
     {
       "id": "shot_4_intern_trip",
-      "start": 14.432,
-      "end": 19.243,
+      "start": 11.191,
+      "end": 14.922,
       "set": "street",
       "sfx": "pop",
       "camera": {
@@ -391,8 +391,8 @@
     },
     {
       "id": "shot_5_shatter",
-      "start": 19.243,
-      "end": 24.053,
+      "start": 14.922,
+      "end": 18.651,
       "set": "street",
       "sfx": "thud",
       "camera": {
@@ -493,8 +493,8 @@
     },
     {
       "id": "shot_6_gold_reveal",
-      "start": 24.053,
-      "end": 28.864,
+      "start": 18.651,
+      "end": 22.382,
       "set": "vault",
       "sfx": "chime",
       "camera": {
@@ -584,8 +584,8 @@
     },
     {
       "id": "shot_7_ten_million",
-      "start": 28.864,
-      "end": 33.675,
+      "start": 22.382,
+      "end": 26.113,
       "set": "vault",
       "sfx": "chime",
       "camera": {
@@ -712,8 +712,8 @@
     },
     {
       "id": "shot_8_payoff",
-      "start": 33.675,
-      "end": 38.485,
+      "start": 26.113,
+      "end": 29.842,
       "set": "vault",
       "sfx": "chime",
       "camera": {

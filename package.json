@@ -1,0 +1,17 @@
+{
+  "name": "stickman-25d-automation",
+  "version": "1.0.0",
+  "description": "Blender-free 2.5D Stickman Animation Automation Pipeline (Three.js + HTML Canvas + Playwright + Whisper + FFmpeg)",
+  "type": "module",
+  "scripts": {
+    "render": "node engine/render/render-frames.mjs",
+    "contact-sheet": "node engine/render/contact-sheet.mjs",
+    "preview": "node engine/render/preview-server.mjs"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

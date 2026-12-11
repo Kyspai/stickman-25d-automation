@@ -1,0 +1,92 @@
+name: Render 2.5D Stickman Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder inside projects/ (e.g. demo-ancient-jar)"
+        required: true
+        default: "demo-ancient-jar"
+      tts_provider:
+        description: "TTS provider (edge | elevenlabs | gemini)"
+        required: true
+        default: "edge"
+      fps:
+        description: "Output framerate"
+        required: false
+        default: "30"
+      upload_youtube:
+        description: "Upload rendered video to YouTube (requires YOUTUBE_* repo secrets)"
+        type: boolean
+        required: false
+        default: false
+      youtube_privacy:
+        description: "YouTube privacy status (private | unlisted | public)"
+        required: false
+        default: "private"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Node dependencies & Playwright Chromium
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run 2.5D Automation Pipeline
+        env:
+          TTS_PROVIDER: ${{ github.event.inputs.tts_provider }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VIDEO_FPS: ${{ github.event.inputs.fps }}
+        run: |
+          PROJ="projects/${{ github.event.inputs.project }}"
+          python tools/tts.py "$PROJ"
+          python tools/tighten_voice.py "$PROJ"
+          python tools/timing.py "$PROJ"
+          python tools/captions.py "$PROJ"
+          node engine/render/contact-sheet.mjs "$PROJ"
+          node engine/render/render-frames.mjs "$PROJ" --fps "${{ github.event.inputs.fps }}"
+          python tools/qa_motion.py "$PROJ"
+          python tools/assemble.py "$PROJ" --fps "${{ github.event.inputs.fps }}"
+
+      - name: Upload to YouTube (Optional)
+        if: ${{ github.event.inputs.upload_youtube == true }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ github.event.inputs.youtube_privacy }}
+        run: |
+          python tools/youtube_upload.py "projects/${{ github.event.inputs.project }}" --privacy "${{ github.event.inputs.youtube_privacy }}"
+
+      - name: Upload Rendered Video & QA Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-25d-${{ github.event.inputs.project }}
+          path: |
+            projects/${{ github.event.inputs.project }}/output/final.mp4
+            projects/${{ github.event.inputs.project }}/build/contact_sheet.png
+            projects/${{ github.event.inputs.project }}/build/qa_report.json

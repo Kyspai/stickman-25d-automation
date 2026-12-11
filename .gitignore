@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets, Tokens & Credentials (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+client_secret*.json
+client_secrets*.json
+credentials*.json
+token*.json
+youtube_token*.json
+oauth*.json
+*.pem
+*.key
+*.p12
+
+# Build & Render Outputs
+projects/*/build/
+projects/*/frames/
+projects/*/output/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+!assets/sfx/*.wav
+!assets/sfx/*.mp3
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
